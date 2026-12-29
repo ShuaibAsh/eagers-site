@@ -27,6 +27,7 @@ D.querySelector('.ciel').addEventListener('focusin',()=>{if(anime&&prog()<.9)scr
 
 // Inscription : prépare le message WhatsApp, rien n'est enregistré.
 const f=D.getElementById('form'),zone=D.getElementById('enfants'),pret=D.getElementById('pret'),$=i=>D.getElementById(i);let n=0,texte='';
+if(!f)return; // pas d'inscription ouverte
 function enfant(foc){n++;const d=D.createElement('div');d.className='enfant';d.innerHTML=`<label>Prénom<input data-n autocomplete="off" maxlength="40" aria-describedby="e-enfants"></label><label>Âge<select data-a aria-describedby="e-enfants"><option value="">Choisir</option>${[5,6,7,8,9,10,11,12].map(a=>`<option>${a}</option>`).join('')}</select></label>${zone.children.length?'<button class="lien" type="button">Retirer</button>':''}`;d.querySelector('button')?.addEventListener('click',()=>{d.remove();$('ajouter').focus()});zone.append(d);if(foc)d.querySelector('input').focus()}
 enfant();$('ajouter').onclick=()=>enfant(true);
 const err=(id,m,els)=>{$(id).textContent=m;els.forEach(e=>e.setAttribute('aria-invalid',!!m))};
